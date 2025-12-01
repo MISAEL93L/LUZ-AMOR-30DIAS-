@@ -1,0 +1,435 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Mi Amor Eterno 💕</title>
+<link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@400;500;600;700&family=Cinzel:wght@400;600;700&family=Great+Vibes&family=Parisienne&family=Sacramento&family=Calligraffitti&family=Della+Respira:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  body {
+    margin: 0;
+    background: linear-gradient(-45deg, #ffe6f0, #fff0f5, #ffebff, #f8e1ff, #ffe6f0);
+    background-size: 400% 400%;
+    animation: gradientShift 20s ease infinite;
+    font-family: 'Georgia', serif;
+    color: #5a3a2a;
+    overflow-x: hidden;
+    overflow-y: auto;
+    min-height: 100vh;
+    position: relative;
+  }
+
+  @keyframes gradientShift {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+  }
+
+  .initial-screen {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-height: 100vh;
+    padding: 20px;
+    text-align: center;
+  }
+
+  #greeting {
+    margin-bottom: 30px;
+    animation: pulseGlow 3s ease-in-out infinite alternate;
+  }
+
+  @keyframes pulseGlow {
+    from { text-shadow: 0 0 20px rgba(255, 51, 102, 0.5); }
+    to { text-shadow: 0 0 40px rgba(255, 77, 148, 0.8); }
+  }
+
+  #greeting h1 {
+    font-size: 3.5rem;
+    font-weight: 700;
+    background: linear-gradient(45deg, #ff3366, #ff69b4, #ff1493);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    margin: 0 0 10px 0;
+    font-family: 'Cinzel', serif;
+  }
+
+  #greeting .hearts {
+    font-size: 2.5rem;
+    background: linear-gradient(45deg, #ff4d94, #ff1493);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    margin: 0;
+    animation: romanticFloat 4s ease-in-out infinite;
+  }
+
+  @keyframes romanticFloat {
+    0%, 100% { transform: translateY(0) rotate(0deg); }
+    33% { transform: translateY(-8px) rotate(5deg); }
+    66% { transform: translateY(-4px) rotate(-3deg); }
+  }
+
+  #firstButton, #secondButton {
+    background: linear-gradient(135deg, #f5e6cc, #e8d5b7, #f4e4d9);
+    color: #5a3a2a;
+    border: 4px solid #D2B48C;
+    border-radius: 35px;
+    padding: 22px 55px;
+    font-size: 1.7rem;
+    font-weight: 600;
+    font-family: 'Dancing Script', cursive;
+    cursor: pointer;
+    box-shadow: 
+      0 15px 40px rgba(210, 180, 140, 0.4),
+      inset 0 2px 10px rgba(255,255,255,0.8),
+      inset 0 -2px 5px rgba(139, 69, 19, 0.2);
+    transition: all 0.7s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+    user-select: none;
+    margin-bottom: 25px;
+    position: relative;
+    overflow: hidden;
+    text-shadow: 0 1px 2px rgba(255,255,255,0.8);
+  }
+
+  #firstButton { padding: 22px 55px; font-size: 1.7rem; }
+  #secondButton { padding: 18px 45px; font-size: 1.4rem; display: none; }
+
+  #firstButton::before, #secondButton::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255,255,255,0.5), transparent);
+    transition: left 0.7s;
+  }
+
+  #firstButton:hover:not(:disabled), #secondButton:hover:not(:disabled) {
+    transform: translateY(-10px) scale(1.02);
+    box-shadow: 
+      0 30px 60px rgba(210, 180, 140, 0.6),
+      inset 0 3px 15px rgba(255,255,255,0.9);
+    background: linear-gradient(135deg, #f8e8e0, #f4e4d9, #f9f0e7);
+    border-color: #C19A6B;
+  }
+
+  #firstButton:hover::before, #secondButton:hover::before {
+    left: 100%;
+  }
+
+  #firstButton:disabled { 
+    opacity: 0.6; 
+    cursor: default;
+    transform: none;
+  }
+
+  .dedication-screen {
+    display: none;
+    min-height: 100vh;
+    padding: 60px 20px;
+    justify-content: center;
+    align-items: center;
+    position: relative;
+    z-index: 1000;
+  }
+
+  #dedicationPanel {
+    max-width: 900px;
+    max-height: 95vh;
+    position: relative;
+    padding: 80px 70px;
+    background: 
+      radial-gradient(ellipse at center, rgba(255,255,255,0.98) 0%, rgba(250,245,240,0.95) 40%, rgba(240,235,230,0.92) 70%),
+      radial-gradient(circle at 20% 20%, rgba(255,255,255,0.85) 0%, transparent 50%),
+      radial-gradient(circle at 80% 80%, rgba(255,255,255,0.75) 0%, transparent 50%);
+    border: 8px solid transparent;
+    border-image: linear-gradient(45deg, #D2B48C, #C19A6B, #DEB887, #D2B48C) 1;
+    border-radius: 25px;
+    box-shadow: 
+      0 60px 140px rgba(0, 0, 0, 0.25),
+      0 0 0 4px rgba(255, 255, 255, 0.95),
+      inset 12px 12px 30px rgba(0,0,0,0.06),
+      inset -12px -12px 30px rgba(0,0,0,0.05),
+      0 0 80px rgba(210, 180, 140, 0.25);
+    font-size: 1.45rem;
+    font-weight: 400;
+    line-height: 1.85;
+    text-align: left;
+    color: #3a2a20;
+    overflow-y: auto;
+    position: relative;
+    z-index: 2000;
+    font-family: 'Della Respira', 'Calligraffitti', 'Parisienne', cursive;
+  }
+
+  #dedicationPanel::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: 
+      radial-gradient(circle at 30% 30%, rgba(255,255,255,0.08) 1px, transparent 1px),
+      radial-gradient(circle at 70% 70%, rgba(255,255,255,0.04) 1px, transparent 1px);
+    background-size: 50px 50px;
+    opacity: 0.25;
+    pointer-events: none;
+    border-radius: 25px;
+  }
+
+  /* ✅ NUBES SOLO AL INICIO Y FINAL */
+  #dedicationPanel p {
+    margin-bottom: 22px;
+    font-size: 1.55rem;
+    line-height: 1.95;
+    font-weight: 450;
+    position: relative;
+    z-index: 1;
+    text-shadow: 0 1px 4px rgba(255,255,255,0.95);
+  }
+
+  /* 🌸 SOLO PRIMER PÁRRAFO: nube moviéndose */
+  #dedicationPanel p:nth-child(2)::before {
+    content: '💭';
+    position: absolute;
+    left: -45px;
+    top: 0;
+    font-size: 1.2rem;
+    opacity: 0.4;
+    animation: subtleFloat 6s ease-in-out infinite;
+  }
+
+  /* 🌸 ÚLTIMO PÁRRAFO (antes firma): nube ESTÁTICA */
+  #dedicationPanel p:nth-last-child(2)::before {
+    content: '💭';
+    position: absolute;
+    left: -45px;
+    top: 0;
+    font-size: 1.2rem;
+    opacity: 0.5;
+  }
+
+  #dedicationPanel p:last-of-type {
+    margin-bottom: 0;
+  }
+
+  @keyframes subtleFloat {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-3px); }
+  }
+
+  .title-hearts {
+    text-align: center !important;
+    font-size: 2.4rem !important;
+    margin: 25px 0 35px 0 !important;
+    color: #b30059 !important;
+    font-family: 'Sacramento', cursive !important;
+    text-shadow: 0 3px 12px rgba(255,255,255,1);
+    animation: heartPulse 3s ease-in-out infinite;
+  }
+
+  @keyframes heartPulse {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.05); }
+  }
+
+  .signature {
+    font-size: 2.8rem !important;
+    font-weight: 500;
+    color: #8B4513 !important;
+    margin-top: 50px !important;
+    text-align: right !important;
+    font-family: 'Great Vibes', cursive !important;
+    text-shadow: 
+      0 4px 16px rgba(255, 255, 255, 1),
+      0 0 35px rgba(139, 69, 19, 0.7);
+    animation: signatureGlow 5s ease-in-out infinite;
+    padding-top: 35px;
+    border-top: 4px dashed rgba(210, 180, 140, 0.8);
+    position: relative;
+  }
+
+  .signature::after {
+    content: '💕';
+    position: absolute;
+    right: -50px;
+    bottom: -10px;
+    font-size: 1.5rem;
+    animation: kissFloat 4s ease-in-out infinite;
+  }
+
+  @keyframes kissFloat {
+    0%, 100% { transform: translateY(0) rotate(0deg); }
+    50% { transform: translateY(-8px) rotate(10deg); }
+  }
+
+  @keyframes signatureGlow {
+    0%, 100% { 
+      text-shadow: 0 4px 16px rgba(255, 255, 255, 1), 0 0 35px rgba(139, 69, 19, 0.7);
+    }
+    50% { 
+      text-shadow: 
+        0 4px 16px rgba(255, 255, 255, 1),
+        0 0 50px rgba(139, 69, 19, 0.9),
+        0 0 70px rgba(210, 180, 140, 0.8);
+    }
+  }
+
+  .heart {
+    position: fixed;
+    bottom: -100px;
+    z-index: 100;
+    pointer-events: none;
+    user-select: none;
+    animation: romanticFloatUp 12s cubic-bezier(0.25, 0.1, 0.25, 1) forwards;
+    opacity: 0.65;
+    filter: drop-shadow(0 3px 8px rgba(255, 182, 193, 0.6));
+  }
+
+  .heart.small { font-size: 1.3rem; }
+  .heart.medium { font-size: 1.7rem; }
+  .heart.large { font-size: 2.4rem; }
+
+  @keyframes romanticFloatUp {
+    0% { opacity: 0; transform: translateY(0) scale(0) rotate(0deg); }
+    12% { opacity: 0.65; transform: translateY(0) scale(1) rotate(0deg); }
+    30% { transform: translateY(-30vh) translateX(-60px) scale(1.08) rotate(120deg); }
+    60% { transform: translateY(-60vh) translateX(70px) scale(1.02) rotate(240deg); }
+    90% { transform: translateY(-90vh) translateX(-30px) scale(1.12) rotate(350deg); }
+    100% { opacity: 0; transform: translateY(-120vh) translateX(0) scale(1.05) rotate(360deg); }
+  }
+
+  @media (max-width: 600px) {
+    #greeting h1 { font-size: 2.8rem; }
+    #firstButton { font-size: 1.4rem; padding: 18px 40px; }
+    #secondButton { font-size: 1.2rem; padding: 15px 35px; }
+    #dedicationPanel { 
+      padding: 60px 40px; 
+      font-size: 1.35rem; 
+      margin: 15px;
+      max-width: 95vw;
+    }
+    #dedicationPanel p { 
+      font-size: 1.4rem; 
+      margin-bottom: 18px;
+    }
+    #dedicationPanel p:nth-child(2)::before,
+    #dedicationPanel p:nth-last-child(2)::before {
+      left: -35px;
+      font-size: 1.1rem;
+    }
+    .title-hearts { font-size: 2rem !important; margin-bottom: 25px !important; }
+    .signature { font-size: 2.3rem !important; margin-top: 35px !important; }
+    .heart.large { font-size: 2rem; }
+  }
+</style>
+</head>
+<body>
+
+<div class="initial-screen">
+  <div id="greeting">
+    <h1>💖Luz Amor💖</h1>
+    <p class="hearts">💕💕💕💕💕</p>
+  </div>
+  <button id="firstButton">💕 Te dedico esta Cartita 💕</button>
+  <button id="secondButton">💖 Léela bb 💖</button>
+</div>
+
+<div class="dedication-screen">
+  <div id="dedicationPanel">
+    <p class="title-hearts">💖💖</p>
+
+    <p>Amor… gracias por la oportunidad que me das en tu vida y a Dios por permitir que nuestros caminos se encuentren.</p>
+    
+    <p>En estos días me he dado cuenta de lo afortunado que soy al tenerte. Me haces muy feliz, te quiero infinitamente, eres mi inspiración 💖.</p>
+    
+    <p>Sé que a veces pasamos por momentos dificiles, pero nada de eso cambia lo que tú significas para mí. Yo estoy aquí porque te elijo no por casualidad ni por impulso sino porque contigo encontré un cariño verdadero y un hogar que siempre soñé.</p>
+    
+    <p>No soy perfecto, pero tengo claro lo que siento por ti, quiero caminar contigo, apoyarte, cuidarte tú me haces bien y me das ganas de construir algo bonito a tu lado, paso a paso.</p>
+    
+    <p>Si algun momento lo necesitas amor💖, quiero que recuerdes que aquí tienes a alguien que confía en ti, que te admira, que te respeta y que dará lo mejor para hacerte feliz.</p>
+    
+    <p>Quiero estar contigo en los días buenos y también en los días difíciles. Eres mi prioridad.</p>
+    
+    <p>Nuestra historia recién empieza, y quiero caminarla contigo, con calma, con verdad y con mucho amor.</p>
+    
+    <p class="signature">Te quiero Amor💖. Besitos.<br>Misael 💕</p>
+  </div>
+</div>
+
+<audio id="loveAudio" src="inicio/mus/miMusica.mp3" preload="auto" loop></audio>
+
+<script>
+  const initialScreen = document.querySelector('.initial-screen');
+  const dedicationScreen = document.querySelector('.dedication-screen');
+  const firstButton = document.getElementById('firstButton');
+  const secondButton = document.getElementById('secondButton');
+  const loveAudio = document.getElementById('loveAudio');
+  let heartsInterval;
+
+  const softHearts = ['💕', '💗', '💖', '💓', '💞', '💝'];
+
+  function createPerfectHeart() {
+    const heart = document.createElement('div');
+    heart.className = 'heart ' + ['small', 'medium', 'large'][Math.floor(Math.random() * 3)];
+    heart.textContent = softHearts[Math.floor(Math.random() * softHearts.length)];
+    heart.style.left = Math.random() * (window.innerWidth - 60) + 'px';
+    const duration = 10 + Math.random() * 5;
+    heart.style.animationDuration = duration + 's';
+    document.body.appendChild(heart);
+    setTimeout(() => {
+      if (heart.parentNode) heart.remove();
+    }, duration * 1000 + 4000);
+  }
+
+  function heartExplosion(count) {
+    for(let i = 0; i < count; i++) {
+      setTimeout(createPerfectHeart, i * 20);
+    }
+  }
+
+  firstButton.addEventListener('click', () => {
+    firstButton.disabled = true;
+    firstButton.style.opacity = '0.6';
+    secondButton.style.display = 'block';
+    heartExplosion(70);
+  });
+
+  secondButton.addEventListener('click', () => {
+    initialScreen.style.display = 'none';
+    dedicationScreen.style.display = 'flex';
+    heartExplosion(350);
+    heartsInterval = setInterval(() => {
+      createPerfectHeart();
+      createPerfectHeart();
+    }, 350);
+
+    loveAudio.volume = 0.5;
+    loveAudio.loop = true;
+    
+    const playMusic = () => {
+      loveAudio.play().then(() => {
+        console.log("✅ ¡Música romántica sonando! 💌");
+      }).catch(e => {
+        setTimeout(playMusic, 200);
+      });
+    };
+    playMusic();
+  });
+
+  [firstButton, secondButton].forEach(btn => {
+    btn.addEventListener('touchstart', () => btn.style.transform = 'scale(0.97)');
+    btn.addEventListener('touchend', () => btn.style.transform = '');
+  });
+</script>
+
+</body>
+</html>
+
+
+
